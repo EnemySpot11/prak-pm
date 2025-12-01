@@ -1,14 +1,13 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:my_first_flutter_app/firebase_options.dart';
-import 'package:my_first_flutter_app/screen/auth/login.dart';
 import 'package:my_first_flutter_app/screen/splash.dart';
 
-void main() async {
+// Ubah main menjadi Future karna prosesnya membutuhkan waktu (Asynchronous)
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform
+    options: DefaultFirebaseOptions.currentPlatform,
   );
 
   runApp(const MyApp());

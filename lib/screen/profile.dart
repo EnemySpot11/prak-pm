@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:my_first_flutter_app/components/profile_widget/menu_list.dart';
 import 'package:my_first_flutter_app/partials/color.dart';
+import 'package:my_first_flutter_app/services/auth_services.dart';
+import 'package:my_first_flutter_app/screen/item_list.dart';
 
 class ProfileScreen extends StatelessWidget{
   const ProfileScreen({super.key});
@@ -120,7 +122,7 @@ class ProfileScreen extends StatelessWidget{
                             height: 46,
                             color: Colors.black.withOpacity(.6),
                           ),
-                          Container(
+                          SizedBox(
                             width: 126,
                             height: 45,
                             child: ElevatedButton(
@@ -140,7 +142,7 @@ class ProfileScreen extends StatelessWidget{
                     ),
                     const SizedBox(height: 25,),
                     Expanded(
-                      child: Container(
+                      child: SizedBox(
                         width: double.infinity,
                         child: ListView(
                           children: [
@@ -149,9 +151,19 @@ class ProfileScreen extends StatelessWidget{
                                 image: 'assets/images/history.png'
                             ),
                             const SizedBox(height: 10,),
-                            MenuList(
-                                title: 'Tugas',
-                                image: 'assets/images/assignment.png'
+                            InkWell(
+                              onTap: () => {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => ItemListScreen() // Sesuaikan dengan nama class yang kalian buat
+                                    )
+                                ),
+                            },
+                              child: MenuList(
+                                  title: 'Tugas',
+                                  image: 'assets/images/assignment.png'
+                              ),
                             ),
                             const SizedBox(height: 10,),
                             MenuList(
@@ -184,10 +196,13 @@ class ProfileScreen extends StatelessWidget{
                                 image: 'assets/images/assignment.png'
                             ),
                             const SizedBox(height: 10,),
-                            MenuList(
-                                title: 'Logout',
-                                image: 'assets/images/rank.png'
-                            ),
+                            InkWell(
+                              onTap: () async => await AuthService().signOut(),
+                              child: MenuList(
+                                  title: 'Logout',
+                                  image: 'assets/images/rank.png'
+                              ),
+                            )
                           ],
                         ),
                       ),

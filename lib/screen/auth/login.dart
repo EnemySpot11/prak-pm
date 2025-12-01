@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:my_first_flutter_app/services/auth_services.dart';
 
+// 1. Import auth service kita
+import 'package:my_first_flutter_app/services/auth_services.dart';
+
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
@@ -18,7 +21,7 @@ class LoginScreen extends StatelessWidget {
       }
     } catch (e) {
       // Tampilkan error
-      print("Error: ${e}");
+      print("Error: $e");
     }
   }
 
@@ -105,7 +108,7 @@ class LoginScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: ElevatedButton(
-                    onPressed: _handleGoogleSignIn,
+                    onPressed: _handleGoogleSignIn, // implementasikan method yang baru saja kita buat
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xffffffff),
                     ),
